@@ -1,0 +1,9 @@
+extends layout
+
+block content
+    .d-flex.justify-content-center(style="padding: 40px 20px;")
+        div(style="width: 100%; max-width: 700px;")
+            .custom-card
+                h2.fw-bold.mb-4(style="color: #f5c518; font-size: 1.8rem; letter-spacing: -0.5px;")= title
+                each paragraph in content.split('\n\n')
+                    p.mb-3(style="color: #a0aec0; line-height: 1.6;")= paragraph

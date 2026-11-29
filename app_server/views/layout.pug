@@ -90,16 +90,17 @@ html(lang='en')
 
             ul.nav.col-12.col-lg-auto.me-lg-auto.mb-2.justify-content-center.mb-md-0
               li
-                a.nav-link.px-2.text-secondary(href="/") Home
+                a.nav-link.px-2.text-white(href="/") Home
               li
-                //a.nav-link.px-2.text-white(href="/about") About
+                a.nav-link.px-2.text-white(href="/about") About
 
-            form.col-12.col-lg-auto.mb-3.mb-lg-0.me-lg-3
-              input.form-control.form-control-dark(type="search", placeholder="Search...", aria-label="Search")
+            .col-12.col-lg-auto.mb-1.mb-lg-0.me-lg-2
+              button.btn.custom-btn-yellow.w-100.fw-bold(type="button", data-bs-toggle="modal", data-bs-target="#addMovieModal") + Add New Movie
 
             .text-end
               a.btn.btn-outline-light.me-2(href="/login") Login
               a.btn.btn-warning(href="/register") Sign-up
+
 
     block content
 

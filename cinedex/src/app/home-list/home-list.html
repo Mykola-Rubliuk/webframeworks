@@ -1,5 +1,26 @@
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-6">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Поиск по названию..."
+      [ngModel]="titleQuery()"
+      (ngModelChange)="titleQuery.set($event)"
+    />
+  </div>
+  <div class="col-12 col-md-6">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Поиск по жанру..."
+      [ngModel]="genreQuery()"
+      (ngModelChange)="genreQuery.set($event)"
+    />
+  </div>
+</div>
+
 <div class="row g-4">
-  @for (movie of movies(); track movie._id) {
+  @for (movie of filteredMovies(); track movie._id) {
     <div class="col-12 col-sm-6 col-md-4 col-lg-3">
       <div class="card movie-card h-100 border-0">
         <img class="card-img-top poster" [src]="movie.logoUrl" [alt]="movie.title">
@@ -37,5 +58,7 @@
         </div>
       </div>
     </div>
+  } @empty {
+    <div class="col-12 text-secondary">Фильмы не найдены.</div>
   }
 </div>

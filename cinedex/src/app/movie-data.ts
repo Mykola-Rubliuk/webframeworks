@@ -1,13 +1,12 @@
-import { Service, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { Movie } from './models/movie';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class MovieData {
   private http = inject(HttpClient);
-
-  private apiBaseUrl = '/api';
+  private apiBaseUrl = 'http://localhost:8000/api';
 
   public async getMovies(): Promise<Movie[]> {
     const url = `${this.apiBaseUrl}/movies`;

@@ -5,9 +5,8 @@ const passport = require('passport');
 
 
 const apiOptions = {
-    server: process.env.API_URL || 'https://localhost:443'
+    server: 'http://localhost:3000'
 };
-
 
 if (process.env.NODE_ENV === 'production') {
     apiOptions.server = 'https://webframeworks-ox1x.onrender.com';

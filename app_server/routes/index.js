@@ -5,6 +5,7 @@ const router = express.Router();
 
 const ctrlAuth = require('../controllers/auth');
 const ctrlMovies = require('../controllers/movies');
+const ctrlOthers = require('../controllers/about');
 
 router.get('/login', ctrlAuth.loginPage);
 router.get('/register', ctrlAuth.registerPage);
@@ -15,5 +16,7 @@ router.post('/register', ctrlAuth.doRegister);
 router.get('/', ctrlMovies.movieList);
 router.get('/movies', ctrlMovies.movieList);
 router.post('/movies/add', ctrlMovies.doAddMovie);
+
+router.get('/about', ctrlOthers.about);
 
 module.exports = router;
