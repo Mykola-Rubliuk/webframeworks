@@ -4,13 +4,16 @@ const User = mongoose.model('User');
 const passport = require('passport');
 
 
+const port = process.env.PORT;
+
 const apiOptions = {
-    server: 'http://localhost:3000'
+    server: `http://localhost:${port}`
 };
 
 if (process.env.NODE_ENV === 'production') {
     apiOptions.server = 'https://webframeworks-ox1x.onrender.com';
 }
+
 
 /* GET 'Login' page */
 const loginPage = function (req, res) {
@@ -61,7 +64,11 @@ const doLogin = function (req, res, next) {
 
             return res.redirect('/movies');
         });
+
+
     })(req, res, next);
+
+
 };
 
 /* POST 'Register' action */
@@ -110,9 +117,25 @@ const doRegister = async function (req, res) {
     }
 };
 
+/* GET 'Logout' action */
+const logout = function (req, res, next) {
+    req.logout(function (err) {                 if (err) {
+            return next(err);
+        }
+        if (!req.session) {
+            return res.redirect('/');
+        }
+        req.session.destroy(function () {
+            res.clearCookie('connect.sid');
+            res.redirect('/');
+        });
+    });
+};
+
 module.exports = {
     loginPage,
     registerPage,
     doLogin,
-    doRegister
+    doRegister,
+    logout
 };

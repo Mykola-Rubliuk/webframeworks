@@ -1,9 +1,9 @@
 require('dotenv').config();
 require('./app_api/models/db');
 
-var passport = require('passport');
-var session = require('express-session');
-var mongoose = require('mongoose');
+const passport = require('passport');
+const session = require('express-session');
+const mongoose = require('mongoose');
 
 const createError = require('http-errors');
 const express = require('express');
@@ -33,13 +33,21 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
 app.use(session({
-  secret: 'mySecret',
+  secret: process.env.SESSION_SECRET || 'cinedex-secret-key',
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    maxAge: 1000 * 60 * 60 * 24
+  }
 }));
-
 app.use(passport.initialize());
 app.use(passport.session());
+
+app.use(function(req, res, next) {
+  res.locals.currentUser = req.user || null;
+  next();
+});
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'app_public')));
@@ -47,7 +55,7 @@ app.use(express.static(path.join(__dirname, 'app_public')));
 app.use('/api', cors({
   origin: [
     'http://localhost:4200',
-    'http://localhost:3000'
+    'http://localhost:8000'
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: [
@@ -60,7 +68,10 @@ app.use('/api', cors({
 
 app.use('/api', apiRouter);
 app.use('/', indexRouter);
-
+// Render
+app.get('/health', (req, res) => {
+  res.status(200).send('OK');
+});
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
