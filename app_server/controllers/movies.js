@@ -1,9 +1,10 @@
 const axios = require('axios');
 
-const apiOptions = {
-    server: 'http://localhost:3000'
-};
+const port = process.env.PORT;
 
+const apiOptions = {
+    server: `http://localhost:${port}`
+};
 if (process.env.NODE_ENV === 'production') {
     apiOptions.server = 'https://webframeworks-ox1x.onrender.com';
 }

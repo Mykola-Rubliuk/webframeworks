@@ -8,5 +8,5 @@ export class Movie {
   description!: string;
   averageRating!: number;
   logoUrl!: string;
-  createdByUser!: string;
+  addedBy!: string;
 }

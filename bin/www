@@ -10,7 +10,7 @@ const path = require('path');
 const isProduction = process.env.NODE_ENV === 'production';
 
 if (isProduction) {
-    const port = normalizePort(process.env.PORT || '3000');
+    const port = normalizePort(process.env.PORT);
     app.set('port', port);
 
     const server = http.createServer(app);

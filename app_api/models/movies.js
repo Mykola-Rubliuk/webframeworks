@@ -15,7 +15,7 @@ const movieSchema = new mongoose.Schema({
         ref: 'User',
         required: true
     },
-    createdByUser: {type: String, 'default': 'User'},
+    addedBy: {type: String, 'default': 'CinemaGod'},
 });
 
 mongoose.model('Movie', movieSchema);

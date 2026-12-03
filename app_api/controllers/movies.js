@@ -32,9 +32,10 @@ const moviesReadOne = async function(req, res) {
 const moviesCreate = async function(req, res) {
     try {
         const genreArray = req.body.genre
-            ? (Array.isArray(req.body.genre) ? req.body.genre : req.body.genre.split(',').map(g => g.trim()))
+            ? (Array.isArray(req.body.genre) ? req.body.genre : req.body.genre.split(' ').map(g => g.trim()))
             : [];
-
+        const posterText = encodeURIComponent(req.body.title || 'No poster').replace(/%20/g, '+');
+        const defaultPoster = `https://placehold.co/300x450/1e2433/f5c518?text=${posterText}`;
         const movie = await Movie.create({
             title: req.body.title,
             director: req.body.director,
@@ -42,10 +43,11 @@ const moviesCreate = async function(req, res) {
             durationMinutes: req.body.durationMinutes ? parseInt(req.body.durationMinutes) : undefined,
             description: req.body.description,
             genre: genreArray,
-            averageRating: req.body.rating || 5.0,
-            logoUrl: req.body.logoUrl,
-            createdByUser: req.body.createdByUser || 'CinemaGod',
+            averageRating: req.body.averageRating || 5.0,
+            logoUrl: req.body.logoUrl || defaultPoster,
+            addedBy: req.body.addedBy,
             userId: req.body.userId || '65f987654321fedcba543210'
+
         });
 
         res.status(201).json(movie);
