@@ -99,7 +99,7 @@ html(lang='en')
                 a.btn.custom-btn-yellow.w-100.fw-bold(style="height: 37.6px", href="/login") + Add New Movie
 
             .text-end
-              if urrentUser
+              if currentUser
                 span.text-secondary.me-3 Hi, #{currentUser.name || currentUser.username}
                 a.btn.btn-outline-light(href="/logout") Logout
               else
