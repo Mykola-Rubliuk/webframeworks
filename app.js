@@ -55,7 +55,8 @@ app.use(express.static(path.join(__dirname, 'app_public')));
 app.use('/api', cors({
   origin: [
     'http://localhost:4200',
-    'http://localhost:8000'
+    'http://localhost:8000',
+    'https://webframeworks-ox1x.onrender.com'
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: [
