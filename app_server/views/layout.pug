@@ -84,22 +84,27 @@ html(lang='en')
       header.p-3.custom-header
         .container
           .d-flex.flex-wrap.align-items-center.justify-content-center.justify-content-lg-start
-            a.d-flex.align-items-center.mb-2.mb-lg-0.text-white.text-decoration-none(href="/")
-              svg.bi.me-2(width="40", height="32", role="img", aria-label="Bootstrap")
-                //use(xlink:href="#bootstrap")
+            a.d-flex.align-items-center.mb-2.mb-lg-0.me-3.text-decoration-none(href="/")
+              i.fa.fa-film.me-2.fs-4(style="color: #f5c518;")
+              span.fw-bold.fs-4(style="color: #f5c518; letter-spacing: -0.5px;") CineDex
 
             ul.nav.col-12.col-lg-auto.me-lg-auto.mb-2.justify-content-center.mb-md-0
-              li
-                a.nav-link.px-2.text-white(href="/") Home
               li
                 a.nav-link.px-2.text-white(href="/about") About
 
             .col-12.col-lg-auto.mb-1.mb-lg-0.me-lg-2
-              button.btn.custom-btn-yellow.w-100.fw-bold(type="button", data-bs-toggle="modal", data-bs-target="#addMovieModal") + Add New Movie
+              if currentUser
+                button.btn.custom-btn-yellow.w-100.fw-bold(style="height: 37.6px", type="button", data-bs-toggle="modal", data-bs-target="#addMovieModal") + Add New Movie
+              else
+                a.btn.custom-btn-yellow.w-100.fw-bold(style="height: 37.6px", href="/login") + Add New Movie
 
             .text-end
-              a.btn.btn-outline-light.me-2(href="/login") Login
-              a.btn.btn-warning(href="/register") Sign-up
+              if urrentUser
+                span.text-secondary.me-3 Hi, #{currentUser.name || currentUser.username}
+                a.btn.btn-outline-light(href="/logout") Logout
+              else
+                a.btn.btn-outline-light.me-2(href="/login") Login
+                a.btn.btn-warning(href="/register") Sign-up
 
 
     block content
