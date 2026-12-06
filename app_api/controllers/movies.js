@@ -45,7 +45,7 @@ const moviesCreate = async function (req, res) {
             genre: genreArray,
             averageRating: req.body.averageRating || 5.0,
             logoUrl: req.body.logoUrl || defaultPoster,
-            addedBy: req.body.addedBy,
+            addedBy: req.user.name,
             userId: req.user._id
         });
 
