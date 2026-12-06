@@ -37,10 +37,6 @@ const registerPage = function (req, res) {
 const doLogin = function (req, res, next) {
     passport.authenticate('local', (err, user, info) => {
 
-        console.log('Error:', err);
-        console.log('User:', user);
-        console.log('Info:', info);
-
         if (err) {
             return next(err);
         }

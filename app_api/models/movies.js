@@ -6,7 +6,7 @@ const movieSchema = new mongoose.Schema({
     genre: [String], // ['Sci-Fi', 'Action']
     director: String,
     releaseYear: {type: Number, 'default': 2026},
-    durationMinutes: {type: Number, 'default': 0.00, placeholder: "120 min"},
+    durationMinutes: {type: Number, 'default': 0.00},
     description: {type: String},
     averageRating: {type: Number, 'default': 5.0, min: 1, max: 5},
     logoUrl: String,

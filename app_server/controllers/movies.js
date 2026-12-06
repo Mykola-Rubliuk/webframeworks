@@ -10,7 +10,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 /* GET 'Movies' list page */
-const movieList = async function(req, res) {
+const movieList = async function (req, res) {
     try {
         const response = await axios.get(`${apiOptions.server}/api/movies`);
         res.render('all-movies', {
@@ -27,7 +27,7 @@ const movieList = async function(req, res) {
 };
 
 /* POST 'Add Movie' action */
-const doAddMovie = async function(req, res) {
+const doAddMovie = async function (req, res) {
     try {
         await axios.post(`${apiOptions.server}/api/movies`, req.body);
         res.redirect('/movies');

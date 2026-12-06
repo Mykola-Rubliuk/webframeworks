@@ -2,12 +2,12 @@ const express = require('express');
 const router = express.Router();
 
 const ctrlMovies = require('../controllers/movies');
+const {ensureApiAuthenticated} = require('../../app_server/middleware/auth');
 
-// Movies routes
 router
     .route('/movies')
     .get(ctrlMovies.moviesList)
-    .post(ctrlMovies.moviesCreate);
+    .post(ensureApiAuthenticated, ctrlMovies.moviesCreate);
 
 router
     .route('/movies/:movieid')

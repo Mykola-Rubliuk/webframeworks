@@ -92,7 +92,7 @@ html(lang='en')
               li
                 a.nav-link.px-2.text-white(href="/about") About
 
-            .col-12.col-lg-auto.mb-1.mb-lg-0.me-lg-2
+            .col-12.col-lg-auto.mb-1.mb-lg-0.me-lg-2.pe-2
               if currentUser
                 button.btn.custom-btn-yellow.w-100.fw-bold(style="height: 37.6px", type="button", data-bs-toggle="modal", data-bs-target="#addMovieModal") + Add New Movie
               else
@@ -100,11 +100,13 @@ html(lang='en')
 
             .text-end
               if currentUser
-                span.text-secondary.me-3 Hi, #{currentUser.name || currentUser.username}
-                a.btn.btn-outline-light(href="/logout") Logout
+                .d-flex.justify-content-end.align-items-center
+                  span.text-secondary.me-3 Hi, #{currentUser.name || currentUser.username}
+                  a.btn.btn-outline-light(href="/logout") Logout
               else
-                a.btn.btn-outline-light.me-2(href="/login") Login
-                a.btn.btn-warning(href="/register") Sign-up
+                .d-flex.justify-content-end.align-items-center
+                  a.btn.btn-outline-light.me-2(href="/login") Login
+                  a.btn.btn-warning(href="/register") Sign-up
 
 
     block content
