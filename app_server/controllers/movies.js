@@ -29,7 +29,9 @@ const movieList = async function (req, res) {
 /* POST 'Add Movie' action */
 const doAddMovie = async function (req, res) {
     try {
-        await axios.post(`${apiOptions.server}/api/movies`, req.body);
+        await axios.post(`${apiOptions.server}/api/movies`, req.body, {
+            headers: { Cookie: req.headers.cookie || '' }
+        });
         res.redirect('/movies');
     } catch (err) {
         console.error("API POST Error:", err.message);
